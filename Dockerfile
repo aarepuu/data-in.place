@@ -8,7 +8,7 @@ RUN yarn install
 RUN yarn build
 
 # startup and copy the sources
-FROM nginx:1-alpine as production-stage
+FROM nginx:1.30.9-alpine as production-stage
 COPY ./config/nginx.conf /etc/nginx/conf.d/default.conf     
 COPY --from=build-stage /app/build /usr/share/nginx/html
 EXPOSE 80
